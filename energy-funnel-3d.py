@@ -111,15 +111,15 @@ with col_theme:
 # --- Matematiksel Modeller ---
 
 def energy_function(x, y, seed, roughness):
-    np.random.seed(int(seed))
+    rng = np.random.RandomState(int(seed))
     z = -20 * np.exp(-((x ** 2) / 8 + (y ** 2) / 8))
     z += roughness * (np.sin(5 * x) * np.cos(5 * y))
 
-    num_local = np.random.randint(20, 40)
+    num_local = rng.randint(20, 40)
     for _ in range(num_local):
-        cx, cy = np.random.uniform(-5, 5, 2)
-        sig_x, sig_y = np.random.uniform(0.15, 0.6, 2)
-        depth = np.random.uniform(1, 6)
+        cx, cy = rng.uniform(-5, 5, 2)
+        sig_x, sig_y = rng.uniform(0.15, 0.6, 2)
+        depth = rng.uniform(1, 6)
         z -= depth * np.exp(-(((x - cx) ** 2) / (2 * sig_x ** 2) + ((y - cy) ** 2) / (2 * sig_y ** 2)))
 
     z += 0.5 * (x ** 2 + y ** 2)
