@@ -23,3 +23,5 @@ Open the local URL printed by Streamlit. The app was smoke-tested with Python 3.
 - **Docking score overlay:** upload a CSV to plot scores grouped by `Exhaustiveness`. The chart uses `Best Score (kcal/mol)` for the vertical coordinate; the horizontal positions and background surface are synthetic. They do not encode docking pose geometry. Try [the synthetic example CSV](examples/synthetic-docking-scores.csv) without using private data.
 
 This is an educational visualization, not a docking engine, a calibrated sampler, or evidence of molecular binding.
+
+See [verified checks and limitations](TESTING.md) for reproducible and manual checks.
